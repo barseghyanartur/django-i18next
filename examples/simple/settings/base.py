@@ -207,6 +207,10 @@ MIDDLEWARE_CLASSES = (
     # 'django.middleware.clickjacking.XFrameOptionsMiddleware',
 )
 
+if versions.DJANGO_GTE_1_10:
+    # Django 2.0 and higher use ``MIDDLEWARE`` instead of ``MIDDLEWARE_CLASSES``.
+    MIDDLEWARE = list(MIDDLEWARE_CLASSES)
+
 ROOT_URLCONF = 'urls'
 
 # Python dotted path to the WSGI application used by Django's runserver.
